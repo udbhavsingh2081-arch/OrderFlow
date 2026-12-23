@@ -1,0 +1,63 @@
+<% layout("layouts/boilerplate") -%>
+
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card border-0 shadow-sm p-4">
+            <h3 class="fw-bold mb-3"><%= product ? "Edit Product" : "Create New Product" %></h3>
+            <form action="<%= product ? `/admin/products/${product.id}?_method=PUT` : '/admin/products' %>" method="POST" enctype="multipart/form-data">
+                <div class="row g-3">
+                    <div class="col-md-8">
+                        <label class="form-label fw-semibold">Product Name</label>
+                        <input type="text" name="name" value="<%= product ? product.name : '' %>" class="form-control" required>
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label fw-semibold">SKU</label>
+                        <input type="text" name="SKU" value="<%= product ? product.SKU : '' %>" class="form-control" required>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold">Category</label>
+                        <select name="categoryId" class="form-select" required>
+                            <% categories.forEach((c) => { %>
+                                <option value="<%= c.id %>" <%= product && product.categoryId === c.id ? "selected" : "" %>><%= c.name %></option>
+                            <% }) %>
+                        </select>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold">Price ($)</label>
+                        <input type="number" step="0.01" min="0.01" name="price" value="<%= product ? product.price : '' %>" class="form-control" required>
+                    </div>
+                    <% if (!product) { %>
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">Initial Stock</label>
+                            <input type="number" min="0" name="stock" value="0" class="form-control" required>
+                        </div>
+                    <% } %>
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold">Low Stock Threshold</label>
+                        <input type="number" min="0" name="lowStockThreshold" value="<%= product ? product.lowStockThreshold : 10 %>" class="form-control" required>
+                    </div>
+                    <div class="col-12">
+                        <label class="form-label fw-semibold">Product Image (JPG, PNG, WEBP, max 2MB)</label>
+                        <input type="file" name="image" class="form-control" accept="image/jpeg,image/png,image/webp">
+                    </div>
+                    <div class="col-12">
+                        <label class="form-label fw-semibold">Description</label>
+                        <textarea name="description" class="form-control" rows="3"><%= product ? (product.description || '') : '' %></textarea>
+                    </div>
+                    <% if (product) { %>
+                        <div class="col-12">
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" name="isActive" value="true" id="prodActive" <%= product.isActive ? "checked" : "" %>>
+                                <label class="form-check-label" for="prodActive">Active in Catalog</label>
+                            </div>
+                        </div>
+                    <% } %>
+                </div>
+                <div class="d-flex gap-2 mt-4">
+                    <button type="submit" class="btn btn-primary"><%= product ? "Save Changes" : "Create Product" %></button>
+                    <a href="/admin/products" class="btn btn-outline-secondary">Cancel</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

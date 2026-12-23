@@ -1,0 +1,43 @@
+<% layout("layouts/boilerplate") -%>
+
+<h2 class="fw-bold mb-4">Checkout</h2>
+
+<div class="row g-4">
+    <div class="col-lg-7">
+        <div class="card border-0 shadow-sm p-4">
+            <h5 class="fw-bold mb-3">Shipping &amp; Order Notes</h5>
+            <form action="/orders" method="POST">
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">Shipping Address</label>
+                    <textarea name="shippingAddress" class="form-control" rows="3" required placeholder="Street, City, State, ZIP"><%= defaultAddress %></textarea>
+                </div>
+                <div class="mb-4">
+                    <label class="form-label fw-semibold">Order Notes <span class="text-muted fw-normal">(Optional)</span></label>
+                    <textarea name="notes" class="form-control" rows="2" placeholder="Delivery instructions or PO reference"></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary btn-lg w-100">Place Order</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="col-lg-5">
+        <div class="card border-0 shadow-sm p-4">
+            <h5 class="fw-bold mb-3">Order Summary</h5>
+            <ul class="list-group list-group-flush mb-3">
+                <% items.forEach((item) => { %>
+                    <li class="list-group-item d-flex justify-content-between px-0">
+                        <div>
+                            <div class="fw-semibold"><%= item.product.name %></div>
+                            <small class="text-muted">Qty: <%= item.quantity %> &times; $<%= Number(item.product.price).toFixed(2) %></small>
+                        </div>
+                        <span class="fw-semibold">$<%= (Number(item.product.price) * item.quantity).toFixed(2) %></span>
+                    </li>
+                <% }) %>
+            </ul>
+            <div class="d-flex justify-content-between fs-5 fw-bold border-top pt-3">
+                <span>Total</span>
+                <span class="text-primary">$<%= subtotal.toFixed(2) %></span>
+            </div>
+        </div>
+    </div>
+</div>

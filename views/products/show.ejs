@@ -1,0 +1,51 @@
+<% layout("layouts/boilerplate") -%>
+
+<div class="mb-3">
+    <a href="/products" class="text-decoration-none"><i class="bi bi-arrow-left me-1"></i>Back to Catalog</a>
+</div>
+
+<div class="card border-0 shadow-sm p-4">
+    <div class="row g-4">
+        <div class="col-md-5">
+            <% if (product.image) { %>
+                <img src="<%= product.image %>" class="img-fluid rounded" alt="<%= product.name %>">
+            <% } else { %>
+                <div class="bg-light rounded d-flex align-items-center justify-content-center" style="height: 300px;">
+                    <i class="bi bi-box-seam text-muted display-3"></i>
+                </div>
+            <% } %>
+        </div>
+        <div class="col-md-7">
+            <span class="badge bg-primary bg-opacity-10 text-primary mb-2">
+                <%= product.category ? product.category.name : "General" %>
+            </span>
+            <h2 class="fw-bold mb-1"><%= product.name %></h2>
+            <p class="text-muted small mb-3">SKU: <%= product.SKU %></p>
+
+            <h3 class="text-primary fw-bold mb-3">$<%= Number(product.price).toFixed(2) %></h3>
+
+            <p class="mb-4"><%= product.description || "No description available." %></p>
+
+            <div class="mb-4">
+                <strong>Availability: </strong>
+                <% if (product.stock > 0) { %>
+                    <span class="badge bg-success"><%= product.stock %> units available</span>
+                <% } else { %>
+                    <span class="badge bg-danger">Out of Stock</span>
+                <% } %>
+            </div>
+
+            <% if (currentUser && currentUser.role === "buyer" && product.stock > 0) { %>
+                <form action="/cart/items" method="POST" class="d-flex align-items-center gap-2" style="max-width: 320px;">
+                    <input type="hidden" name="productId" value="<%= product.id %>">
+                    <input type="number" name="quantity" value="1" min="1" max="<%= product.stock %>" class="form-control" required>
+                    <button type="submit" class="btn btn-primary text-nowrap">
+                        <i class="bi bi-cart-plus me-1"></i>Add to Cart
+                    </button>
+                </form>
+            <% } else if (!currentUser) { %>
+                <a href="/login" class="btn btn-primary">Log in as Buyer to Order</a>
+            <% } %>
+        </div>
+    </div>
+</div>

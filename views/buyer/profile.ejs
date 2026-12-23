@@ -1,0 +1,28 @@
+<% layout("layouts/boilerplate") -%>
+
+<div class="row justify-content-center">
+    <div class="col-md-7">
+        <div class="card border-0 shadow-sm p-4">
+            <h3 class="fw-bold mb-3">My Business Profile</h3>
+            <form action="/buyer/profile?_method=PUT" method="POST">
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">Full Name</label>
+                    <input type="text" name="name" value="<%= buyer.name %>" class="form-control" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">Company Name</label>
+                    <input type="text" name="companyName" value="<%= buyer.companyName || '' %>" class="form-control">
+                </div>
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">Phone</label>
+                    <input type="text" name="phone" value="<%= buyer.phone || '' %>" class="form-control">
+                </div>
+                <div class="mb-4">
+                    <label class="form-label fw-semibold">Default Shipping Address</label>
+                    <textarea name="address" class="form-control" rows="3"><%= buyer.address || '' %></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary">Save Profile</button>
+            </form>
+        </div>
+    </div>
+</div>

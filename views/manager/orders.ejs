@@ -1,0 +1,47 @@
+<% layout("layouts/boilerplate") -%>
+
+<div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-4 gap-3">
+    <h2 class="fw-bold mb-0">Order Fulfillment</h2>
+    <form action="/manager/orders" method="GET" class="d-flex flex-wrap gap-2">
+        <input type="text" name="search" value="<%= search %>" class="form-control" placeholder="Order #..." style="max-width: 170px;">
+        <select name="status" class="form-select" style="max-width: 160px;">
+            <option value="">All Statuses</option>
+            <% ["Placed", "Confirmed", "Processing", "Shipped", "Delivered", "Cancelled"].forEach((s) => { %>
+                <option value="<%= s %>" <%= status === s ? "selected" : "" %>><%= s %></option>
+            <% }) %>
+        </select>
+        <input type="date" name="date" value="<%= date %>" class="form-control" style="max-width: 160px;">
+        <button type="submit" class="btn btn-primary">Filter</button>
+    </form>
+</div>
+
+<div class="card border-0 shadow-sm p-3">
+    <div class="table-responsive">
+        <table class="table align-middle mb-0">
+            <thead>
+                <tr>
+                    <th>Order #</th>
+                    <th>Buyer</th>
+                    <th>Date</th>
+                    <th>Status</th>
+                    <th>Total</th>
+                    <th class="text-end">Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                <% orders.forEach((order) => { %>
+                    <tr>
+                        <td class="fw-semibold"><%= order.orderNumber %></td>
+                        <td><%= order.buyer ? (order.buyer.companyName || order.buyer.name) : "-" %></td>
+                        <td><%= new Date(order.createdAt).toLocaleDateString() %></td>
+                        <td><span class="badge bg-primary"><%= order.status %></span></td>
+                        <td class="fw-bold">$<%= Number(order.totalAmount).toFixed(2) %></td>
+                        <td class="text-end">
+                            <a href="/manager/orders/<%= order.id %>" class="btn btn-sm btn-outline-primary">Manage</a>
+                        </td>
+                    </tr>
+                <% }) %>
+            </tbody>
+        </table>
+    </div>
+</div>

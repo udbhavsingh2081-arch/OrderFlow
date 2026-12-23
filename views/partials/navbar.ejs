@@ -1,0 +1,97 @@
+<nav class="navbar navbar-expand-lg navbar-dark orderflow-navbar shadow-sm">
+    <div class="container">
+        <a class="navbar-brand fw-bold d-flex align-items-center gap-2" href="/">
+            <i class="bi bi-box-seam"></i>
+            <span>OrderFlow</span>
+        </a>
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar" aria-controls="mainNavbar" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="mainNavbar">
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                <li class="nav-item">
+                    <a class="nav-link" href="/products">Catalog</a>
+                </li>
+
+                <% if (currentUser && currentUser.role === "buyer") { %>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/buyer/dashboard">Dashboard</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/cart">Cart</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/orders">My Orders</a>
+                    </li>
+                <% } %>
+
+                <% if (currentUser && currentUser.role === "manager") { %>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/manager/dashboard">Manager Dashboard</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/manager/orders">Fulfillment</a>
+                    </li>
+                <% } %>
+
+                <% if (currentUser && currentUser.role === "admin") { %>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/admin/dashboard">Admin Dashboard</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/admin/users">Users</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/admin/categories">Categories</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/admin/products">Products</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/admin/inventory">Inventory</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/admin/orders">Orders</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/admin/reports">Reports</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/admin/activity-logs">Logs</a>
+                    </li>
+                <% } %>
+            </ul>
+
+            <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
+                <% if (!currentUser) { %>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/login">Login</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="btn btn-light btn-sm fw-semibold text-primary px-3" href="/register">Register</a>
+                    </li>
+                <% } else { %>
+                    <li class="nav-item">
+                        <span class="navbar-text text-white-50 small me-2">
+                            <i class="bi bi-person-circle me-1"></i>
+                            <%= currentUser.name %>
+                            <span class="badge bg-light text-primary text-uppercase ms-1"><%= currentUser.role %></span>
+                        </span>
+                    </li>
+                    <% if (currentUser.role === "buyer") { %>
+                        <li class="nav-item">
+                            <a class="nav-link" href="/buyer/profile">Profile</a>
+                        </li>
+                    <% } %>
+                    <li class="nav-item">
+                        <form action="/logout" method="POST" class="d-inline">
+                            <button type="submit" class="btn btn-outline-light btn-sm">Logout</button>
+                        </form>
+                    </li>
+                <% } %>
+            </ul>
+        </div>
+    </div>
+</nav>

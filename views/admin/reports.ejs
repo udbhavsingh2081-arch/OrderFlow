@@ -1,0 +1,71 @@
+<% layout("layouts/boilerplate") -%>
+
+<h2 class="fw-bold mb-4">Business Reports &amp; Analytics</h2>
+
+<div class="row g-3 mb-4">
+    <div class="col-md-6">
+        <div class="card stat-card p-4">
+            <div class="text-muted small">Valid Orders (Excludes Cancelled)</div>
+            <div class="fs-2 fw-bold text-primary"><%= report.totalOrders %></div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card stat-card p-4">
+            <div class="text-muted small">Total Valid Revenue</div>
+            <div class="fs-2 fw-bold text-success">$<%= report.totalRevenue.toFixed(2) %></div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4">
+    <div class="col-lg-6">
+        <div class="card border-0 shadow-sm p-4 h-100">
+            <h5 class="fw-bold mb-3">Top-Selling Products</h5>
+            <table class="table table-sm mb-0">
+                <thead><tr><th>Product</th><th>SKU</th><th>Units Sold</th><th class="text-end">Sales</th></tr></thead>
+                <tbody>
+                    <% report.topProducts.forEach((p) => { %>
+                        <tr>
+                            <td class="fw-semibold"><%= p.productName %></td>
+                            <td class="text-muted"><%= p.SKU %></td>
+                            <td><%= p.totalQty %></td>
+                            <td class="text-end fw-bold">$<%= Number(p.totalSales).toFixed(2) %></td>
+                        </tr>
+                    <% }) %>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="col-lg-6">
+        <div class="card border-0 shadow-sm p-4 h-100">
+            <h5 class="fw-bold mb-3">Monthly Revenue</h5>
+            <table class="table table-sm mb-0">
+                <thead><tr><th>Month</th><th>Orders</th><th class="text-end">Revenue</th></tr></thead>
+                <tbody>
+                    <% report.monthlyRevenue.forEach((m) => { %>
+                        <tr>
+                            <td class="fw-semibold"><%= m.month %></td>
+                            <td><%= m.orderCount %></td>
+                            <td class="text-end fw-bold">$<%= Number(m.revenue).toFixed(2) %></td>
+                        </tr>
+                    <% }) %>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="col-12">
+        <div class="card border-0 shadow-sm p-4">
+            <h5 class="fw-bold mb-3">Order Status Distribution</h5>
+            <div class="d-flex flex-wrap gap-3">
+                <% report.statusDistribution.forEach((s) => { %>
+                    <div class="border rounded px-3 py-2 bg-light">
+                        <span class="fw-semibold"><%= s.status %>:</span>
+                        <span class="badge bg-primary ms-1"><%= s.count %></span>
+                    </div>
+                <% }) %>
+            </div>
+        </div>
+    </div>
+</div>

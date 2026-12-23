@@ -1,0 +1,51 @@
+<% layout("layouts/boilerplate") -%>
+
+<div class="row justify-content-center py-3">
+    <div class="col-md-6 col-lg-5">
+        <div class="card border-0 shadow-sm p-4">
+            <h2 class="text-center fw-bold mb-1">Create Buyer Account</h2>
+            <p class="text-center text-muted small mb-4">Register your business to place wholesale orders</p>
+
+            <form action="/register" method="POST">
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">Full Name</label>
+                    <input type="text" name="name" class="form-control" required minlength="2" placeholder="Jane Doe">
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">Email Address</label>
+                    <input type="email" name="email" class="form-control" required placeholder="buyer@company.com">
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label fw-semibold">Company Name <span class="text-muted fw-normal">(Optional)</span></label>
+                        <input type="text" name="companyName" class="form-control" placeholder="Acme Distributors">
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label fw-semibold">Phone <span class="text-muted fw-normal">(Optional)</span></label>
+                        <input type="text" name="phone" class="form-control" placeholder="+1 555-0100">
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">Password</label>
+                    <input type="password" name="password" class="form-control" required minlength="8" placeholder="Minimum 8 characters">
+                </div>
+
+                <div class="mb-4">
+                    <label class="form-label fw-semibold">Confirm Password</label>
+                    <input type="password" name="confirmPassword" class="form-control" required minlength="8">
+                </div>
+
+                <button class="btn btn-primary w-100 fw-semibold py-2" type="submit">
+                    Create Account
+                </button>
+            </form>
+
+            <p class="text-center text-muted small mt-3 mb-0">
+                Already registered? <a href="/login" class="text-decoration-none fw-semibold">Log in</a>
+            </p>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,40 @@
+<% layout("layouts/boilerplate") -%>
+
+<h2 class="fw-bold mb-4">My Orders</h2>
+
+<% if (orders.length === 0) { %>
+    <div class="card border-0 shadow-sm p-5 text-center">
+        <h5 class="text-muted mb-3">You have not placed any orders yet.</h5>
+        <div><a href="/products" class="btn btn-primary">Browse Catalog</a></div>
+    </div>
+<% } else { %>
+    <div class="card border-0 shadow-sm p-3">
+        <div class="table-responsive">
+            <table class="table align-middle mb-0">
+                <thead>
+                    <tr>
+                        <th>Order #</th>
+                        <th>Date</th>
+                        <th>Status</th>
+                        <th>Total</th>
+                        <th class="text-end">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <% orders.forEach((order) => { %>
+                        <tr>
+                            <td class="fw-semibold"><%= order.orderNumber %></td>
+                            <td><%= new Date(order.createdAt).toLocaleDateString() %></td>
+                            <td><span class="badge bg-primary"><%= order.status %></span></td>
+                            <td class="fw-bold">$<%= Number(order.totalAmount).toFixed(2) %></td>
+                            <td class="text-end">
+                                <a href="/orders/<%= order.id %>" class="btn btn-outline-primary btn-sm">Details</a>
+                                <a href="/orders/<%= order.id %>/invoice" class="btn btn-outline-secondary btn-sm">Invoice PDF</a>
+                            </td>
+                        </tr>
+                    <% }) %>
+                </tbody>
+            </table>
+        </div>
+    </div>
+<% } %>

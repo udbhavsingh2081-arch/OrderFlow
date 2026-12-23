@@ -1,0 +1,54 @@
+<% layout("layouts/boilerplate") -%>
+
+<div class="row align-items-center py-5">
+    <div class="col-lg-7">
+        <span class="badge bg-primary bg-opacity-10 text-primary fw-semibold px-3 py-2 mb-3">
+            B2B Order &amp; Inventory Platform
+        </span>
+        <h1 class="display-5 fw-bold mb-3">Streamline Your Wholesale Orders &amp; Fulfillment</h1>
+        <p class="lead text-muted mb-4">
+            OrderFlow helps distributors, buyers, and fulfillment teams manage product catalogs, real-time inventory, order processing, and PDF invoicing in one centralized platform.
+        </p>
+        <div class="d-flex flex-wrap gap-2">
+            <% if (!currentUser) { %>
+                <a href="/register" class="btn btn-primary btn-lg px-4">Get Started as Buyer</a>
+                <a href="/login" class="btn btn-outline-primary btn-lg px-4">Log In</a>
+            <% } else if (currentUser.role === "admin") { %>
+                <a href="/admin/dashboard" class="btn btn-primary btn-lg px-4">Go to Admin Dashboard</a>
+            <% } else if (currentUser.role === "manager") { %>
+                <a href="/manager/dashboard" class="btn btn-primary btn-lg px-4">Go to Manager Dashboard</a>
+            <% } else { %>
+                <a href="/products" class="btn btn-primary btn-lg px-4">Browse Catalog</a>
+                <a href="/buyer/dashboard" class="btn btn-outline-primary btn-lg px-4">My Dashboard</a>
+            <% } %>
+        </div>
+    </div>
+    <div class="col-lg-5 mt-4 mt-lg-0">
+        <div class="card border-0 shadow-sm p-4 bg-white">
+            <h5 class="fw-bold mb-3">Platform Capabilities</h5>
+            <ul class="list-unstyled mb-0 d-grid gap-3">
+                <li class="d-flex align-items-start gap-2">
+                    <i class="bi bi-shield-check text-primary fs-5"></i>
+                    <div>
+                        <strong>Role-Based Access Control</strong>
+                        <div class="text-muted small">Dedicated workflows for Admins, Buyers, and Managers.</div>
+                    </div>
+                </li>
+                <li class="d-flex align-items-start gap-2">
+                    <i class="bi bi-boxes text-primary fs-5"></i>
+                    <div>
+                        <strong>Transaction-Safe Inventory</strong>
+                        <div class="text-muted small">Prevents overselling and logs every stock movement.</div>
+                    </div>
+                </li>
+                <li class="d-flex align-items-start gap-2">
+                    <i class="bi bi-file-earmark-pdf text-primary fs-5"></i>
+                    <div>
+                        <strong>Automated PDF Invoices</strong>
+                        <div class="text-muted small">Instant downloadable invoices with historical pricing.</div>
+                    </div>
+                </li>
+            </ul>
+        </div>
+    </div>
+</div>

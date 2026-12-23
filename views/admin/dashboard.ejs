@@ -1,0 +1,101 @@
+<% layout("layouts/boilerplate") -%>
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h2 class="fw-bold mb-1">Admin Dashboard</h2>
+        <p class="text-muted mb-0">Platform operations &amp; real-time metrics</p>
+    </div>
+    <div class="d-flex gap-2">
+        <a href="/admin/products/new" class="btn btn-primary">+ New Product</a>
+        <a href="/admin/reports" class="btn btn-outline-primary">Reports</a>
+    </div>
+</div>
+
+<div class="row g-3 mb-4">
+    <div class="col-6 col-lg-3">
+        <div class="card stat-card p-3">
+            <div class="text-muted small">Total Users</div>
+            <div class="fs-3 fw-bold text-primary"><%= stats.totalUsers %></div>
+            <div class="small text-muted"><%= stats.totalBuyers %> Buyers &bull; <%= stats.totalManagers %> Managers</div>
+        </div>
+    </div>
+    <div class="col-6 col-lg-3">
+        <div class="card stat-card p-3">
+            <div class="text-muted small">Active Products</div>
+            <div class="fs-3 fw-bold text-primary"><%= stats.totalProducts %></div>
+            <div class="small text-muted"><%= stats.lowStockProducts.length %> Low Stock</div>
+        </div>
+    </div>
+    <div class="col-6 col-lg-3">
+        <div class="card stat-card p-3">
+            <div class="text-muted small">Total Orders</div>
+            <div class="fs-3 fw-bold text-primary"><%= stats.totalOrders %></div>
+            <div class="small text-muted"><%= stats.pendingOrders %> Pending &bull; <%= stats.completedOrders %> Delivered</div>
+        </div>
+    </div>
+    <div class="col-6 col-lg-3">
+        <div class="card stat-card p-3">
+            <div class="text-muted small">Total Revenue</div>
+            <div class="fs-3 fw-bold text-success">$<%= stats.totalRevenue.toFixed(2) %></div>
+            <div class="small text-muted">Excludes cancelled orders</div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4">
+    <div class="col-lg-6">
+        <div class="card border-0 shadow-sm p-4 h-100">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h5 class="fw-bold mb-0">Low-Stock Alerts</h5>
+                <a href="/admin/inventory" class="btn btn-sm btn-outline-primary">Manage Inventory</a>
+            </div>
+            <% if (stats.lowStockProducts.length === 0) { %>
+                <p class="text-muted mb-0">All products are sufficiently stocked.</p>
+            <% } else { %>
+                <div class="table-responsive">
+                    <table class="table table-sm align-middle mb-0">
+                        <thead>
+                            <tr><th>Product</th><th>SKU</th><th>Stock</th><th>Threshold</th></tr>
+                        </thead>
+                        <tbody>
+                            <% stats.lowStockProducts.forEach((p) => { %>
+                                <tr>
+                                    <td class="fw-semibold"><%= p.name %></td>
+                                    <td class="text-muted"><%= p.SKU %></td>
+                                    <td><span class="badge bg-danger"><%= p.stock %></span></td>
+                                    <td><%= p.lowStockThreshold %></td>
+                                </tr>
+                            <% }) %>
+                        </tbody>
+                    </table>
+                </div>
+            <% } %>
+        </div>
+    </div>
+
+    <div class="col-lg-6">
+        <div class="card border-0 shadow-sm p-4 h-100">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h5 class="fw-bold mb-0">Recent Orders</h5>
+                <a href="/admin/orders" class="btn btn-sm btn-outline-primary">View All</a>
+            </div>
+            <div class="table-responsive">
+                <table class="table table-sm align-middle mb-0">
+                    <thead>
+                        <tr><th>Order #</th><th>Buyer</th><th>Status</th><th>Total</th></tr>
+                    </thead>
+                    <tbody>
+                        <% stats.recentOrders.forEach((o) => { %>
+                            <tr>
+                                <td><a href="/admin/orders/<%= o.id %>" class="fw-semibold text-decoration-none"><%= o.orderNumber %></a></td>
+                                <td><%= o.buyer ? o.buyer.name : "-" %></td>
+                                <td><span class="badge bg-primary"><%= o.status %></span></td>
+                                <td>$<%= Number(o.totalAmount).toFixed(2) %></td>
+                            </tr>
+                        <% }) %>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>

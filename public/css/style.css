@@ -1,0 +1,42 @@
+:root {
+    --orderflow-primary: #2170e4;
+    --orderflow-bg: #f5f7fb;
+}
+
+body {
+    background-color: var(--orderflow-bg);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    color: #1e293b;
+}
+
+.orderflow-navbar {
+    background-color: var(--orderflow-primary);
+}
+
+.btn-primary {
+    background-color: var(--orderflow-primary);
+    border-color: var(--orderflow-primary);
+}
+
+.btn-primary:hover {
+    background-color: #1a5ec4;
+    border-color: #1a5ec4;
+}
+
+.text-primary {
+    color: var(--orderflow-primary) !important;
+}
+
+.card {
+    border-radius: 0.75rem;
+}
+
+.stat-card {
+    border: none;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+    transition: transform 0.15s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-2px);
+}

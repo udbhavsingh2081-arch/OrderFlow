@@ -1,0 +1,90 @@
+<% layout("layouts/boilerplate") -%>
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h2 class="fw-bold mb-1">Manager Dashboard</h2>
+        <p class="text-muted mb-0">Order fulfillment overview &amp; pipeline</p>
+    </div>
+    <a href="/manager/orders" class="btn btn-primary">Manage Orders</a>
+</div>
+
+<div class="row g-3 mb-4">
+    <div class="col-6 col-md">
+        <div class="card stat-card p-3">
+            <div class="text-muted small">Placed (Pending)</div>
+            <div class="fs-3 fw-bold text-primary"><%= counts.placedCount %></div>
+        </div>
+    </div>
+    <div class="col-6 col-md">
+        <div class="card stat-card p-3">
+            <div class="text-muted small">Confirmed</div>
+            <div class="fs-3 fw-bold text-info"><%= counts.confirmedCount %></div>
+        </div>
+    </div>
+    <div class="col-6 col-md">
+        <div class="card stat-card p-3">
+            <div class="text-muted small">Processing</div>
+            <div class="fs-3 fw-bold text-warning"><%= counts.processingCount %></div>
+        </div>
+    </div>
+    <div class="col-6 col-md">
+        <div class="card stat-card p-3">
+            <div class="text-muted small">Shipped</div>
+            <div class="fs-3 fw-bold text-secondary"><%= counts.shippedCount %></div>
+        </div>
+    </div>
+    <div class="col-6 col-md">
+        <div class="card stat-card p-3">
+            <div class="text-muted small">Delivered</div>
+            <div class="fs-3 fw-bold text-success"><%= counts.deliveredCount %></div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4">
+    <div class="col-lg-7">
+        <div class="card border-0 shadow-sm p-4">
+            <h5 class="fw-bold mb-3">Incoming &amp; Recent Orders</h5>
+            <div class="table-responsive">
+                <table class="table align-middle mb-0">
+                    <thead>
+                        <tr>
+                            <th>Order #</th>
+                            <th>Buyer</th>
+                            <th>Status</th>
+                            <th>Total</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <% recentOrders.forEach((order) => { %>
+                            <tr>
+                                <td class="fw-semibold"><%= order.orderNumber %></td>
+                                <td><%= order.buyer ? (order.buyer.companyName || order.buyer.name) : "-" %></td>
+                                <td><span class="badge bg-primary"><%= order.status %></span></td>
+                                <td>$<%= Number(order.totalAmount).toFixed(2) %></td>
+                                <td class="text-end">
+                                    <a href="/manager/orders/<%= order.id %>" class="btn btn-sm btn-outline-primary">Fulfill</a>
+                                </td>
+                            </tr>
+                        <% }) %>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-5">
+        <div class="card border-0 shadow-sm p-4">
+            <h5 class="fw-bold mb-3">Recent Fulfillment Activity</h5>
+            <ul class="list-group list-group-flush">
+                <% recentActivity.forEach((log) => { %>
+                    <li class="list-group-item px-0">
+                        <div class="small fw-semibold"><%= log.action %></div>
+                        <div class="small text-muted"><%= log.description %></div>
+                        <div class="text-muted" style="font-size: 0.75rem;"><%= new Date(log.createdAt).toLocaleString() %></div>
+                    </li>
+                <% }) %>
+            </ul>
+        </div>
+    </div>
+</div>
