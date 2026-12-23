@@ -1,9 +1,8 @@
-const PDFDocument = require("pdfkit");
-
 /**
  * Streams a formatted B2B PDF invoice to the HTTP response using historical OrderItem snapshots.
  */
-function streamInvoicePdf({ invoice, order, buyer, items, res }) {
+async function streamInvoicePdf({ invoice, order, buyer, items, res }) {
+    const { default: PDFDocument } = await import("pdfkit");
     const doc = new PDFDocument({ margin: 50, size: "A4" });
 
     res.setHeader("Content-Type", "application/pdf");

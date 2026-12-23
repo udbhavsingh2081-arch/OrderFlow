@@ -129,7 +129,7 @@ exports.downloadInvoice = async (req, res, next) => {
             });
         }
 
-        return streamInvoicePdf({
+        return await streamInvoicePdf({
             invoice: order.invoice,
             order,
             buyer: order.buyer,
