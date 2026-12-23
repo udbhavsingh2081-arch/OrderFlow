@@ -23,6 +23,12 @@ module.exports = {
         database: process.env.DB_NAME,
         host: process.env.DB_HOST,
         port: Number(process.env.DB_PORT) || 3306,
-        dialect: "mysql"
+        dialect: "mysql",
+        dialectOptions: {
+            ssl: {
+                require: true,
+                rejectUnauthorized: false
+            }
+        }
     }
 };
