@@ -1,8 +1,12 @@
 const multer = require("multer");
 const path = require("path");
 const fs = require("fs");
+const os = require("os");
 
-const uploadDir = path.join(__dirname, "..", "public", "uploads", "products");
+const uploadDir = process.env.VERCEL
+    ? path.join(os.tmpdir(), "orderflow-uploads", "products")
+    : path.join(__dirname, "..", "public", "uploads", "products");
+
 fs.mkdirSync(uploadDir, { recursive: true });
 
 const storage = multer.diskStorage({
